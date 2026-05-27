@@ -1,0 +1,219 @@
+/* ===== 全局重置 ===== */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #0a0a1a; color: #e8e8f0; height:100vh; width:100vw;
+  overflow: hidden; user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== 屏幕切换 ===== */
+.screen { position:absolute; inset:0; display:none; flex-direction:column; overflow-y:auto; }
+.screen.active { display:flex; }
+
+/* ===== 按钮 ===== */
+.btn { border:none; border-radius:12px; cursor:pointer; font-weight:600; transition:all .2s; font-size:16px; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.btn:active { transform:scale(0.96); }
+.btn-primary { background:linear-gradient(135deg,#6c5ce7,#a855f7); color:#fff; box-shadow:0 4px 15px rgba(108,92,231,.4); }
+.btn-secondary { background:rgba(255,255,255,.08); color:#e8e8f0; border:1px solid rgba(255,255,255,.15); }
+.btn-danger { background:linear-gradient(135deg,#e74c3c,#c0392b); color:#fff; box-shadow:0 4px 15px rgba(231,76,60,.4); }
+.btn-large { padding:16px 32px; font-size:18px; border-radius:16px; }
+.btn-sm { padding:8px 14px; font-size:13px; border-radius:10px; }
+.btn-block { width:100%; }
+.btn-icon { font-size:20px; }
+.btn-back { background:none; border:none; color:#a0a0c0; font-size:16px; cursor:pointer; padding:8px; }
+.btn-copy { background:rgba(108,92,231,.3); border:1px solid rgba(108,92,231,.5); color:#a855f7; padding:4px 12px; border-radius:8px; cursor:pointer; font-size:13px; margin-left:8px; }
+
+/* ===== PWA安装条 ===== */
+.pwa-install-banner {
+  position:fixed; top:0; left:0; right:0; z-index:9999;
+  background:rgba(108,92,231,.95); backdrop-filter:blur(10px);
+  padding:10px 16px; text-align:center;
+  animation:slideDown .3s;
+}
+.pwa-install-content { display:flex; align-items:center; justify-content:center; gap:12px; font-size:14px; color:#fff; }
+@keyframes slideDown { from{transform:translateY(-100%)} to{transform:translateY(0)} }
+
+/* ===== 连接状态 ===== */
+.connection-status {
+  position:fixed; top:0; left:0; right:0; z-index:9998;
+  background:rgba(10,10,26,.95); backdrop-filter:blur(10px);
+  padding:8px 16px; text-align:center; font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+/* ===== 首页 ===== */
+.home-container {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100%; padding:40px 24px;
+  background:linear-gradient(180deg,#0f0c29,#1a1040,#0f0c29);
+}
+.logo-area { text-align:center; margin-bottom:50px; }
+.logo-emoji { font-size:80px; margin-bottom:16px; animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.game-title {
+  font-size:42px; font-weight:800; margin-bottom:8px;
+  background:linear-gradient(135deg,#f093fb,#f5576c,#ffd200);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.game-subtitle { color:#7878a0; font-size:15px; letter-spacing:4px; }
+.home-actions { display:flex; flex-direction:column; gap:16px; width:100%; max-width:320px; }
+.home-tips { margin-top:24px; text-align:center; color:#555; font-size:13px; line-height:1.8; }
+
+/* ===== 页面头部 ===== */
+.screen-header {
+  display:flex; align-items:center; gap:16px; padding:16px 20px;
+  background:rgba(15,12,41,.95); border-bottom:1px solid rgba(255,255,255,.08);
+  position:sticky; top:0; z-index:10;
+}
+.screen-header h2 { font-size:20px; }
+
+/* ===== 表单 ===== */
+.form-body { padding:20px; flex:1; overflow-y:auto; }
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; font-size:14px; color:#a0a0c0; margin-bottom:8px; font-weight:500; }
+.form-group input[type="text"] {
+  width:100%; padding:14px 16px; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12); border-radius:12px;
+  color:#e8e8f0; font-size:16px; outline:none; transition:border-color .2s;
+}
+.form-group input[type="text"]:focus { border-color:#6c5ce7; box-shadow:0 0 0 3px rgba(108,92,231,.2); }
+
+input[type="range"] { width:100%; height:6px; -webkit-appearance:none; appearance:none; background:rgba(255,255,255,.1); border-radius:3px; outline:none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; background:linear-gradient(135deg,#6c5ce7,#a855f7); border-radius:50%; cursor:pointer; box-shadow:0 2px 8px rgba(108,92,231,.5); }
+.range-labels { display:flex; justify-content:space-between; font-size:11px; color:#555; margin-top:4px; }
+
+/* ===== 步进器 ===== */
+.stepper { display:flex; align-items:center; gap:20px; }
+.stepper-btn {
+  width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.06); color:#e8e8f0; font-size:22px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.stepper-btn:active { background:rgba(108,92,231,.3); }
+.stepper span { font-size:28px; font-weight:700; min-width:40px; text-align:center; }
+
+/* ===== 地图 ===== */
+.map-container { width:100%; height:280px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.1); }
+.game-map { position:absolute; inset:0; z-index:0; }
+.info-text { font-size:13px; color:#4ade80; margin-top:8px; text-align:center; }
+
+/* ===== 大厅 ===== */
+.lobby-body { padding:20px; flex:1; overflow-y:auto; }
+.room-info-card {
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+  border-radius:16px; padding:20px; margin-bottom:24px; text-align:center;
+}
+.room-id-display { font-size:18px; margin-bottom:12px; }
+.highlight { font-size:28px; font-weight:800; letter-spacing:6px; color:#a855f7; }
+.qr-code-area { margin:16px 0; }
+.room-detail { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 24px; font-size:14px; color:#8888aa; }
+
+.player-section h3 { font-size:16px; color:#a0a0c0; margin-bottom:12px; }
+.player-list { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+.player-item { display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(255,255,255,.04); border-radius:12px; border:1px solid rgba(255,255,255,.06); }
+.player-avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.player-avatar.cat { background:rgba(239,68,68,.2); border:2px solid #ef4444; }
+.player-avatar.mouse { background:rgba(59,130,246,.2); border:2px solid #3b82f6; }
+.player-name { flex:1; font-weight:600; font-size:15px; }
+.player-role-tag { padding:4px 10px; border-radius:8px; font-size:12px; font-weight:600; }
+.player-role-tag.cat { background:rgba(239,68,68,.2); color:#ef4444; }
+.player-role-tag.mouse { background:rgba(59,130,246,.2); color:#3b82f6; }
+.player-host-tag { padding:4px 8px; border-radius:6px; font-size:11px; background:rgba(250,204,21,.2); color:#facc15; }
+
+.role-hint { text-align:center; padding:16px; border-radius:12px; margin-top:16px; font-size:18px; font-weight:700; }
+.role-hint.cat-hint { background:rgba(239,68,68,.15); color:#ef4444; border:1px solid rgba(239,68,68,.3); }
+.role-hint.mouse-hint { background:rgba(59,130,246,.15); color:#3b82f6; border:1px solid rgba(59,130,246,.3); }
+
+/* ===== 游戏界面 ===== */
+.game-top-bar {
+  position:absolute; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:rgba(10,10,26,.85); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.top-bar-left { display:flex; align-items:center; gap:12px; }
+.role-badge { padding:4px 12px; border-radius:8px; font-size:14px; font-weight:700; }
+.role-badge.cat-badge { background:rgba(239,68,68,.3); color:#ef4444; }
+.role-badge.mouse-badge { background:rgba(59,130,246,.3); color:#3b82f6; }
+.timer { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; color:#ffd200; }
+.top-bar-right { font-size:14px; color:#a0a0c0; }
+
+.game-bottom-panel {
+  position:absolute; bottom:0; left:0; right:0; z-index:1000;
+  background:rgba(10,10,26,.92); backdrop-filter:blur(10px);
+  border-top:1px solid rgba(255,255,255,.1); border-radius:20px 20px 0 0;
+  max-height:55vh; transition:transform .3s;
+}
+.panel-toggle { display:flex; align-items:center; justify-content:center; gap:6px; padding:12px; width:100%; background:none; border:none; color:#a0a0c0; font-size:14px; cursor:pointer; }
+.panel-content { padding:0 16px 16px; overflow-y:auto; max-height:45vh; transition:max-height .3s; }
+.panel-content.collapsed { max-height:0; padding:0 16px; overflow:hidden; }
+
+.distance-info { margin-bottom:16px; }
+.distance-item { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:rgba(255,255,255,.04); border-radius:10px; margin-bottom:6px; }
+.distance-player { display:flex; align-items:center; gap:8px; }
+.distance-emoji { font-size:18px; }
+.distance-name { font-weight:600; font-size:14px; }
+.distance-value { font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+.distance-value.close { color:#ef4444; }
+.distance-value.medium { color:#fbbf24; }
+.distance-value.far { color:#4ade80; }
+.caught-tag { color:#ef4444; font-weight:600; font-size:13px; }
+
+.chat-messages { max-height:200px; overflow-y:auto; margin-bottom:8px; padding:8px 0; }
+.chat-msg { padding:6px 0; font-size:13px; }
+.chat-msg .chat-nick { font-weight:600; }
+.chat-msg .chat-nick.cat-nick { color:#ef4444; }
+.chat-msg .chat-nick.mouse-nick { color:#3b82f6; }
+.chat-msg .chat-text { color:#c0c0d0; }
+.chat-input-area { display:flex; gap:8px; }
+.chat-input-area input { flex:1; padding:10px 14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; color:#e8e8f0; font-size:14px; outline:none; }
+.chat-input-area input:focus { border-color:#6c5ce7; }
+.chat-input-area button { padding:10px 18px; background:linear-gradient(135deg,#6c5ce7,#a855f7); border:none; border-radius:10px; color:#fff; font-weight:600; cursor:pointer; }
+
+.game-host-controls { position:absolute; top:60px; right:12px; z-index:1001; display:flex; gap:8px; }
+
+/* ===== 结果页 ===== */
+.result-container { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:40px 24px; background:linear-gradient(180deg,#0f0c29,#1a1040); }
+.result-title { font-size:36px; font-weight:800; margin-bottom:24px; background:linear-gradient(135deg,#ffd200,#f5576c); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.result-stats { text-align:center; margin-bottom:24px; font-size:16px; color:#a0a0c0; line-height:2; }
+.result-list { width:100%; max-width:360px; margin-bottom:32px; }
+.result-player { display:flex; align-items:center; gap:12px; padding:10px 16px; background:rgba(255,255,255,.04); border-radius:10px; margin-bottom:6px; }
+
+/* ===== Toast ===== */
+.toast-container { position:fixed; top:50px; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+.toast { padding:12px 24px; border-radius:12px; font-size:14px; font-weight:600; animation:toastIn .3s,toastOut .3s 2.7s forwards; text-align:center; pointer-events:auto; max-width:320px; }
+.toast.info { background:rgba(108,92,231,.9); color:#fff; }
+.toast.success { background:rgba(34,197,94,.9); color:#fff; }
+.toast.error { background:rgba(239,68,68,.9); color:#fff; }
+.toast.warning { background:rgba(250,204,21,.9); color:#000; }
+.toast.catch { background:rgba(239,68,68,.95); color:#fff; font-size:16px; }
+@keyframes toastIn { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes toastOut { from{opacity:1} to{opacity:0;transform:translateY(-20px)} }
+
+/* ===== 地图标记 ===== */
+.custom-marker { position:relative; }
+.marker-dot { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 2px 10px rgba(0,0,0,.3); position:relative; }
+.marker-dot.cat-marker { background:#ef4444; border:3px solid #fff; animation:pulse-cat 2s infinite; }
+.marker-dot.mouse-marker { background:#3b82f6; border:3px solid #fff; }
+.marker-dot.me-marker { border:3px solid #ffd200; box-shadow:0 0 15px rgba(250,204,21,.5); }
+.marker-dot.caught-marker { background:#555; border:3px solid #888; opacity:.6; }
+.marker-name { position:absolute; top:-24px; left:50%; transform:translateX(-50%); font-size:12px; font-weight:700; white-space:nowrap; padding:2px 8px; border-radius:6px; background:rgba(0,0,0,.7); color:#fff; }
+@keyframes pulse-cat { 0%,100%{box-shadow:0 2px 10px rgba(239,68,68,.4)} 50%{box-shadow:0 2px 20px rgba(239,68,68,.8),0 0 30px rgba(239,68,68,.3)} }
+
+/* ===== Leaflet覆盖 ===== */
+.leaflet-container { background:#1a1a2e !important; }
+.leaflet-control-zoom { border:1px solid rgba(255,255,255,.1) !important; border-radius:10px !important; overflow:hidden; }
+.leaflet-control-zoom a { background:rgba(10,10,26,.9) !important; color:#e8e8f0 !important; border-bottom:1px solid rgba(255,255,255,.1) !important; }
+.leaflet-control-attribution { background:rgba(10,10,26,.7) !important; color:#555 !important; font-size:10px !important; }
+.leaflet-control-attribution a { color:#777 !important; }
+
+/* ===== 适配 ===== */
+@media (min-width:768px) {
+  .home-container,.form-body,.lobby-body { max-width:480px; margin:0 auto; }
+}
+/* 安全区域（刘海屏） */
+@supports (padding-bottom:env(safe-area-inset-bottom)) {
+  .game-bottom-panel { padding-bottom:env(safe-area-inset-bottom); }
+  .panel-content { padding-bottom:calc(16px + env(safe-area-inset-bottom)); }
+}
